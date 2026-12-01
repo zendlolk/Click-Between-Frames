@@ -493,34 +493,6 @@ class $modify(PlayerObject) {
 };
 
 /*
-CBF/PB endscreen watermark
-*/
-class $modify(EndLevelLayer) {
-	void customSetup() {
-		EndLevelLayer::customSetup();
-
-		if (!softToggle || physicsBypass) {
-			std::string text;
-
-			if ((softToggle || clickOnSteps) && physicsBypass) text = "PB";
-			else if (physicsBypass) text = "CBF+PB";
-			else if (!clickOnSteps && !softToggle) text = "CBF";
-			else return;
-
-			cocos2d::CCSize size = cocos2d::CCDirector::sharedDirector()->getWinSize();
-			CCLabelBMFont* indicator = CCLabelBMFont::create(text.c_str(), "bigFont.fnt");
-
-			indicator->setPosition({ size.width, size.height });
-			indicator->setAnchorPoint({ 1.0f, 1.0f });
-			indicator->setOpacity(30);
-			indicator->setScale(0.2f);
-
-			this->addChild(indicator);
-		}
-	}
-};
-
-/*
 dont submit to leaderboards for rated levels
 */
 class $modify(GJGameLevel) {
