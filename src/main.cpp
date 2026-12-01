@@ -56,15 +56,6 @@ void buildStepQueue(int stepCount) {
 	#ifdef GEODE_IS_WINDOWS
 	if (linuxNative) linuxCheckInputs();
 	#endif
-	
-	// workaround for a bug in geode 5.3.0 that affects android
-	#ifdef GEODE_IS_ANDROID
-	static double androidFactor = []() {
-		VersionInfo ver = geode::Loader::get()->getVersion();
-		if (ver.getMajor() == 5 && ver.getMinor() <= 3) return 1000.0;
-		else return 1.0;
-	}();
-	#endif
 
 	skipUpdate = false;
 	if (firstFrame) {
@@ -86,7 +77,6 @@ void buildStepQueue(int stepCount) {
 		double elapsedTime = 0.0;
 		while (inputIdx < inputVector.size()) { // while loop to account for multiple inputs on the same step
 			PlayerButtonCommand input = inputVector[inputIdx];
-			GEODE_ANDROID(input.m_timestamp /= androidFactor;)
 
 			if (input.m_timestamp - lastFrameTime < stepDelta * (i + 1)) { // if the next input in the vector happened on the current step, or if its the last step
 				double inputTime = fmod((input.m_timestamp - lastFrameTime), stepDelta) / stepDelta; // proportion of step elapsed at the time the input was made
